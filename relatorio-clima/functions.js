@@ -1,13 +1,14 @@
 function calcAverage(temperaturas) {
+  let soma = 0;
   for (let i = 0; i < temperaturas.length; i++) {
     soma += temperaturas[i];
-    average = (soma / temperaturas.length).toFixed(1);
   }
 
-  return average;
+  return (soma / temperaturas.length).toFixed(2);
 }
 
 function countDays(temperaturas, limit) {
+  let days30 = 0;
   for (let i = 0; i < limit; i++) {
     if (temperaturas[i] > 30) days30++;
   }
@@ -16,23 +17,29 @@ function countDays(temperaturas, limit) {
 }
 
 function highTemp(temperaturas, weekDays) {
+  let highTemperature = temperaturas[0];
+  let weekDay1 = weekDays[0];
+
   for (let i = 0; i < temperaturas.length; i++) {
-    if (temperaturas[i] > highTempeture) {
-      highTempeture = temperaturas[i];
-      weekDay = weekDays[i];
+    if (temperaturas[i] > highTemperature) {
+      highTemperature = temperaturas[i];
+      weekDay1 = weekDays[i];
     }
   }
 
-  return { highTempeture, weekDay };
+  return { highTemperature, weekDay1 };
 }
 
 function lowerTemp(temperaturas, weekDays) {
+  let lowerTemperature = temperaturas[0];
+  let weekDay2 = weekDays[0];
+
   for (let i = 0; i < temperaturas.length; i++) {
-    if (temperaturas[i] < lowerTempeture) {
-      lowerTempeture = temperaturas[i];
-      weekDay = weekDays[i];
+    if (temperaturas[i] < lowerTemperature) {
+      lowerTemperature = temperaturas[i];
+      weekDay2 = weekDays[i];
     }
   }
 
-  return { lowerTempeture, weekDay };
+  return { lowerTemperature, weekDay2 };
 }
